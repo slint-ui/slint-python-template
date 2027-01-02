@@ -7,3 +7,7 @@ requires-python = ">=3.12"
 dependencies = [
     "slint>=1.19.0b1",
 ]
+
+[dependency-groups]
+# Adds support for UI tests to Slint
+ui-tests = ["slint[dev]>=1.19.0b1"]
