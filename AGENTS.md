@@ -45,6 +45,15 @@ Do nothing here if the project has already done these steps.
 uv run main.py
 ```
 
+## UI Tests
+
+The tests in `tests` use [Slint UI Testing](https://testing.slint.dev), and run with `cd tests && uv run pytest`.
+They start `main.py` in the application's own environment, with the `ui-tests` dependency group from `pyproject.toml`.
+When you change what the UI does, update the tests or add new ones.
+
+They need access to the `slint-testing` package.
+If the package index answers with 401, tell the user to follow the [installation steps](https://testing.slint.dev/install/), and don't ask for the token.
+
 ## Working on the UI
 
 - Check `.slint` changes without a full build with `slint-viewer --check .`.
